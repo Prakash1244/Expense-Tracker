@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">PERSONAL FINANCE</p>
+        <h1>Expense Tracker</h1>
+        <p class="subtitle">Keep an eye on where your money goes.</p>
+      </div>
+      <button class="button button-secondary" id="refreshButton" type="button">Refresh</button>
+    </header>
+
+    <section class="summary-grid" aria-label="Expense summary">
+      <article class="summary-card">
+        <p class="summary-label">Total expenses</p>
+        <p class="summary-value" id="totalAmount">₹0.00</p>
+      </article>
+      <article class="summary-card">
+        <p class="summary-label">Number of expenses</p>
+        <p class="summary-value" id="expenseCount">0</p>
+      </article>
+      <article class="summary-card">
+        <p class="summary-label">Highest expense</p>
+        <p class="summary-value" id="highestAmount">₹0.00</p>
+        <p class="summary-note" id="highestName">No expenses yet</p>
+      </article>
+    </section>
+
+    <section class="panel form-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">NEW RECORD</p>
+          <h2>Add an expense</h2>
+        </div>
+      </div>
+      <form id="expenseForm" class="expense-form">
+        <label>
+          Expense name
+          <input id="name" name="name" type="text" placeholder="e.g. Groceries" required maxlength="100">
+        </label>
+        <label>
+          Date
+          <input id="expenseDate" name="expense_date" type="date" required>
+        </label>
+        <label>
+          Amount (₹)
+          <input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+        </label>
+        <label>
+          Category
+          <input id="category" name="category" type="text" placeholder="e.g. Food" required maxlength="60">
+        </label>
+        <button class="button button-primary form-submit" type="submit">Add expense</button>
+      </form>
+    </section>
+
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+    <section class="panel table-panel">
+      <div class="section-heading table-heading">
+        <div>
+          <p class="eyebrow">YOUR RECORDS</p>
+          <h2>All expenses</h2>
+        </div>
+        <span class="record-count" id="tableCount">0 records</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Expense</th>
+              <th>Date</th>
+              <th>Category</th>
+              <th class="numeric">Amount</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="expenseTableBody">
+            <tr><td class="empty-state" colspan="5">Loading expenses…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <footer>Expense Tracker · Connected to your FastAPI backend</footer>
+  </main>
+
+  <dialog id="updateDialog" class="update-dialog">
+    <form id="updateForm" method="dialog">
+      <p class="eyebrow">EDIT RECORD</p>
+      <h2>Update expense amount</h2>
+      <p class="dialog-description" id="updateExpenseName"></p>
+      <label>
+        New amount (₹)
+        <input id="updatedAmount" type="number" min="0.01" step="0.01" required>
+      </label>
+      <div class="dialog-actions">
+        <button class="button button-secondary" id="cancelUpdate" type="button">Cancel</button>
+        <button class="button button-primary" type="submit">Save amount</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
